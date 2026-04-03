@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Chez Maman Sani à Sokodé – Cuisine togolaise authentique. Fufu, riz au gras, poulet yassa, plats traditionnels et modernes. Commande et livraison à Sokodé."/>
+  <meta name="keywords" content="restaurant Sokodé, cuisine togolaise, Maman Sani, fufu, riz au gras, livraison Sokodé, Togo"/>
+  <title>Saveurs d'Afrique – Chez Maman Sani – Sokodé, Togo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="app.css"/>
+  <link rel="stylesheet" href="order.css"/>
+</head>
+<body>
+ 
+<!-- ════ MODAL COMMANDE ════ -->
+<div class="modal-overlay" id="orderModalOverlay" onclick="closeOrderForm()"></div>
+<div class="order-modal" id="orderModal" role="dialog" aria-modal="true" aria-labelledby="modal-title-id">
+  <div class="modal-head">
+    <span class="modal-title" id="modal-title-id">📋 Valider ma commande</span>
+    <button class="modal-close" onclick="closeOrderForm()" aria-label="Fermer">✕</button>
+  </div>
+  <div class="modal-body">
+    <div class="modal-order-recap" id="modalOrderRecap"></div>
+    <div class="modal-form">
+      <h3 class="form-section-title">Vos coordonnées</h3>
+      <div class="form-row-2">
+        <div class="fg">
+          <label class="fl" for="o-prenom">Prénom *</label>
+          <input type="text" class="fi" id="o-prenom" placeholder="Votre prénom" autocomplete="given-name"/>
+        </div>
+        <div class="fg">
+          <label class="fl" for="o-nom">Nom *</label>
+          <input type="text" class="fi" id="o-nom" placeholder="Votre nom" autocomplete="family-name"/>
+        </div>
+      </div>
+      <div class="fg">
+        <label class="fl" for="o-tel">Téléphone / WhatsApp *</label>
+        <input type="tel" class="fi" id="o-tel" placeholder="Ex: 93 73 40 52" autocomplete="tel"/>
+      </div>
+      <div class="fg">
+        <label class="fl" for="o-adresse">Adresse de livraison *</label>
+        <input type="text" class="fi" id="o-adresse" placeholder="Quartier, rue… (Sokodé)"/>
+      </div>
+      <div class="form-row-2">
+        <div class="fg">
+          <label class="fl" for="o-paiement">Mode de paiement</label>
+          <select class="fselect" id="o-paiement">
+            <option value="cash">Cash à la livraison</option>
+            <option value="flooz">Flooz (Togocel)</option>
+            <option value="tmoney">T-Money</option>
+            <option value="surplace">Sur place</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label class="fl" for="o-type">Type de commande</label>
+          <select class="fselect" id="o-type">
+            <option value="livraison">Livraison à domicile</option>
+            <option value="surplace">Sur place</option>
+            <option value="emporter">À emporter</option>
+          </select>
+        </div>
+      </div>
+      <div class="fg">
+        <label class="fl" for="o-note">Note spéciale (optionnel)</label>
+        <textarea class="fta" id="o-note" placeholder="Instructions, allergies, demandes spéciales…"></textarea>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-orange" onclick="validateAndOrder()">
+          <svg viewBox="0 0 32 32" fill="white" width="18" height="18" xmlns="http://www.w3.org/2000/svg"><path d="M16 .5C7.44.5.5 7.44.5 16c0 2.83.74 5.48 2.04 7.78L.5 31.5l7.9-2.07A15.42 15.42 0 0016 31.5C24.56 31.5 31.5 24.56 31.5 16S24.56.5 16 .5zm0 28.07a13 13 0 01-6.63-1.82l-.47-.28-4.9 1.29 1.3-4.77-.31-.49A13.02 13.02 0 1116 28.57zm7.18-9.7c-.39-.2-2.32-1.15-2.68-1.28-.36-.13-.62-.2-.88.2s-1.01 1.28-1.24 1.54-.46.3-.85.1a10.7 10.7 0 01-3.15-1.95 11.83 11.83 0 01-2.18-2.72c-.23-.4 0-.62.17-.82.17-.18.39-.46.58-.69.2-.23.26-.39.39-.65.13-.26.07-.49-.03-.69-.1-.2-.88-2.13-1.21-2.92-.32-.77-.64-.67-.88-.68h-.75c-.26 0-.68.1-1.03.49s-1.36 1.33-1.36 3.24 1.39 3.76 1.59 4.02c.2.26 2.74 4.18 6.63 5.86.93.4 1.65.64 2.22.82.93.3 1.78.26 2.45.16.75-.11 2.32-.95 2.65-1.87.33-.91.33-1.7.23-1.86-.1-.16-.36-.26-.75-.46z"/></svg>
+          Envoyer via WhatsApp
+        </button>
+        <button class="btn-ghost" onclick="closeOrderForm()">Annuler</button>
+      </div>
+    </div>
+  </div>
+</div>
+ 
+<!-- ════ DRAWER MOBILE ════ -->
+<div class="drawer-overlay" id="drawerOverlay" onclick="closeMenu()"></div>
+<div class="mobile-drawer" id="mobileDrawer">
+  <div class="drawer-logo">Saveurs<span>d'Afrique</span></div>
+  <ul>
+    <li><a href="#menu" onclick="closeMenu()">Commander</a></li>
+    <li><a href="#galerie" onclick="closeMenu()">Galerie</a></li>
+    <li><a href="#reservation" onclick="closeMenu()">Réservation</a></li>
+    <li><a href="#contact" onclick="closeMenu()">Contact</a></li>
+  </ul>
+  <a href="https://wa.me/22893734052" target="_blank" rel="noopener" class="drawer-wa">
+    <svg viewBox="0 0 32 32" fill="white" width="18" height="18" xmlns="http://www.w3.org/2000/svg"><path d="M16 .5C7.44.5.5 7.44.5 16c0 2.83.74 5.48 2.04 7.78L.5 31.5l7.9-2.07A15.42 15.42 0 0016 31.5C24.56 31.5 31.5 24.56 31.5 16S24.56.5 16 .5zm0 28.07a13 13 0 01-6.63-1.82l-.47-.28-4.9 1.29 1.3-4.77-.31-.49A13.02 13.02 0 1116 28.57zm7.18-9.7c-.39-.2-2.32-1.15-2.68-1.28-.36-.13-.62-.2-.88.2s-1.01 1.28-1.24 1.54-.46.3-.85.1a10.7 10.7 0 01-3.15-1.95 11.83 11.83 0 01-2.18-2.72c-.23-.4 0-.62.17-.82.17-.18.39-.46.58-.69.2-.23.26-.39.39-.65.13-.26.07-.49-.03-.69-.1-.2-.88-2.13-1.21-2.92-.32-.77-.64-.67-.88-.68h-.75c-.26 0-.68.1-1.03.49s-1.36 1.33-1.36 3.24 1.39 3.76 1.59 4.02c.2.26 2.74 4.18 6.63 5.86.93.4 1.65.64 2.22.82.93.3 1.78.26 2.45.16.75-.11 2.32-.95 2.65-1.87.33-.91.33-1.7.23-1.86-.1-.16-.36-.26-.75-.46z"/></svg>
+    WhatsApp : 93 73 40 52
+  </a>
+</div>
+ 
+<!-- 1. REMPLACER le bloc DRAWER MOBILE (id="mobileDrawer") par ceci : -->
+ 
+<div class="mobile-drawer" id="mobileDrawer">
+  <div class="drawer-logo">Saveurs<span>d'Afrique</span></div>
+  <ul>
+    <li><a href="#menu" onclick="closeMenu()">Commander</a></li>
+    <li><a href="#galerie" onclick="closeMenu()">Galerie</a></li>
+    <li><a href="#reservation" onclick="closeMenu()">Réservation</a></li>
+    <li><a href="#contact" onclick="closeMenu()">Contact</a></li>
+  </ul>
+ 
+  <!-- NOUVEAU : bouton panier dans le drawer -->
+  <button class="drawer-cart-open" onclick="closeMenu(); setTimeout(openOrderMobileCart, 300);" aria-label="Voir le panier">
+    🛒 Mon panier
+    <span class="drawer-cart-badge" id="drawerCartBadge" style="display:none">0</span>
+  </button>
+ 
+  <a href="https://wa.me/22893734052" target="_blank" rel="noopener" class="drawer-wa">
+    <svg viewBox="0 0 32 32" fill="white" width="18" height="18" xmlns="http://www.w3.org/2000/svg"><path d="M16 .5C7.44.5.5 7.44.5 16c0 2.83.74 5.48 2.04 7.78L.5 31.5l7.9-2.07A15.42 15.42 0 0016 31.5C24.56 31.5 31.5 24.56 31.5 16S24.56.5 16 .5zm0 28.07a13 13 0 01-6.63-1.82l-.47-.28-4.9 1.29 1.3-4.77-.31-.49A13.02 13.02 0 1116 28.57zm7.18-9.7c-.39-.2-2.32-1.15-2.68-1.28-.36-.13-.62-.2-.88.2s-1.01 1.28-1.24 1.54-.46.3-.85.1a10.7 10.7 0 01-3.15-1.95 11.83 11.83 0 01-2.18-2.72c-.23-.4 0-.62.17-.82.17-.18.39-.46.58-.69.2-.23.26-.39.39-.65.13-.26.07-.49-.03-.69-.1-.2-.88-2.13-1.21-2.92-.32-.77-.64-.67-.88-.68h-.75c-.26 0-.68.1-1.03.49s-1.36 1.33-1.36 3.24 1.39 3.76 1.59 4.02c.2.26 2.74 4.18 6.63 5.86.93.4 1.65.64 2.22.82.93.3 1.78.26 2.45.16.75-.11 2.32-.95 2.65-1.87.33-.91.33-1.7.23-1.86-.1-.16-.36-.26-.75-.46z"/></svg>
+    WhatsApp : 93 73 40 52
+  </a>
+</div>
+ 
+ 
+<!-- 2. REMPLACER le bloc NAVIGATION (id="mainNav") par ceci : -->
+ 
+<nav id="mainNav">
+  <a href="#" class="nav-logo">🍽️ Saveurs<span>d'Afrique</span></a>
+  <ul class="nav-links">
+    <li><a href="#menu"><span aria-hidden="true">📖</span> Commander</a></li>
+    <li><a href="#galerie"><span aria-hidden="true">🖼️</span> Galerie</a></li>
+    <li><a href="#reservation"><span aria-hidden="true">📅</span> Réserver</a></li>
+    <li><a href="#contact"><span aria-hidden="true">📞</span> Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="#reservation" class="nav-reserve"><span aria-hidden="true">📅</span> Réserver</a>
+    <!-- NOUVEAU : bouton panier visible sur desktop ET mobile (>860px) -->
+    <button class="nav-cart-btn" id="navCartBtn" onclick="openOrderMobileCart()" aria-label="Voir le panier" style="display:none">
+      🛒 <span class="nav-cart-count" id="navCartCount">0</span>
+    </button>
+  </div>
+  <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu" aria-expanded="false" type="button">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ════ HERO ════ -->
+<section class="hero">
+  <div class="hero-bg">
+    <img src="images/Attieke.webp" alt="Attiéké background" role="presentation"/>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge">Sokodé • Togo • Afrique de l'Ouest</div>
+    <h1 class="hero-title">Chez Maman<br/><em>Sani – Sokodé</em></h1>
+    <p class="hero-subtitle">La vraie cuisine togolaise du terroir de Sokodé : fufu, pâte de manioc, riz au gras, poisson braisé — préparés avec amour et épices locales depuis des générations.</p>
+    <div class="hero-cta">
+      <a href="#menu" class="btn-orange">Commander maintenant</a>
+      <a href="#reservation" class="btn-ghost">Réserver une table</a>
+    </div>
+  </div>
+  <div class="carousel-container">
+    <div class="carousel-track" id="carouselTrack">
+      <img src="images/Hamburger.webp" alt="Hamburger" class="carousel-img" loading="lazy"/>
+      <img src="images/Foufou.webp" alt="Foufou" class="carousel-img" loading="lazy"/>
+      <img src="images/Riz-au-Gras.webp" alt="Riz au Gras" class="carousel-img" loading="lazy"/>
+      <img src="images/Chawarma-Poulet.webp" alt="Chawarma Poulet" class="carousel-img" loading="lazy"/>
+      <img src="images/Pate-au-Mil.webp" alt="Pâte au Mil" class="carousel-img" loading="lazy"/>
+    </div>
+    <div class="carousel-nav">
+      <button class="carousel-dot" onclick="goToSlide(0)" aria-label="Slide 1"></button>
+      <button class="carousel-dot" onclick="goToSlide(1)" aria-label="Slide 2"></button>
+      <button class="carousel-dot" onclick="goToSlide(2)" aria-label="Slide 3"></button>
+      <button class="carousel-dot" onclick="goToSlide(3)" aria-label="Slide 4"></button>
+      <button class="carousel-dot" onclick="goToSlide(4)" aria-label="Slide 5"></button>
+    </div>
+  </div>
+  <div class="hero-scroll" aria-hidden="true">
+    <span>Découvrir</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+ 
+<!-- ════ NOS SPÉCIALITÉS ════ -->
+<section class="specialties-section">
+  <div class="section">
+    <div class="sec-header fade-up">
+      <h2 class="sec-title">🔥 Nos Spécialités</h2>
+      <p class="sec-desc">Les plats les plus demandés des clients de Sokodé</p>
+    </div>
+    <div class="specialties-grid">
+      <div class="specialty-card" style="animation-delay:.1s">
+        <div class="specialty-icon">🍛</div>
+        <h3>Foufou Tendance</h3>
+        <p>Foufou pilé à la main avec sauce arachide maison et viande tendre</p>
+        <div class="specialty-tag">Meilleur de Sokodé</div>
+      </div>
+      <div class="specialty-card fade-up" style="animation-delay:.2s">
+        <div class="specialty-icon">🍖</div>
+        <h3>Poulet Yassa</h3>
+        <p>Poulet épicé à la sauce oignons et citron, accompagné de riz parfumé</p>
+        <div class="specialty-tag">Saveur Unique</div>
+      </div>
+      <div class="specialty-card fade-up" style="animation-delay:.3s">
+        <div class="specialty-icon">🥘</div>
+        <h3>Riz au Gras</h3>
+        <p>Riz brun garni de légumes du marché et sauce riche du terroir</p>
+        <div class="specialty-tag">Classique</div>
+      </div>
+      <div class="specialty-card fade-up" style="animation-delay:.4s">
+        <div class="specialty-icon">🥗</div>
+        <h3>Attiéké Poisson</h3>
+        <p>Semoule de manioc fraîche accompagnée de poisson grillé savoureux</p>
+        <div class="specialty-tag">Léger & Sain</div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- ════ HISTOIRE ════ -->
+<section class="section story-section" id="a-propos">
+  <div class="story-grid">
+    <div class="story-copy fade-up">
+      <div class="sec-tag">Notre histoire</div>
+      <h2 class="sec-title">Maman Sani cuisine depuis 30 ans à Sokodé</h2>
+      <p>Installée au cœur de Sokodé, Maman Sani prépare chaque jour des plats authentiques du Togo : pâte de manioc, riz au gras, fufu, soupe de légumes et poissons grillés. Chaque recette est transmise de génération en génération, avec des épices locales et des produits frais du marché de Sokodé.</p>
+      <div class="story-points">
+        <span class="story-pill">🌶️ Épices locales</span>
+        <span class="story-pill">🐟 Poisson frais</span>
+        <span class="story-pill">🌿 Produits du marché</span>
+        <span class="story-pill">🤝 Ambiance familiale</span>
+      </div>
+      <div class="story-highlight">📍 Sokodé, Région Centrale, Togo — Ouvert 7j/7 de 7h à 22h</div>
+    </div>
+    <div class="scene-card fade-up d2">
+      <div class="scene-photo-wrap">
+        <img class="scene-photo" src="https://plus.unsplash.com/premium_photo-1664302932817-da8fe653ff97?q=80&w=757&auto=format&fit=crop" alt="Cuisine familiale togolaise chez Maman Sani" loading="lazy"/>
+        <div class="scene-overlay">
+          <div class="scene-overlay-box">
+            <span class="scene-kicker">Sokodé • Togo</span>
+            <div class="scene-overlay-title">Cuisine familiale et authentique</div>
+            <div class="scene-overlay-text">Chaque plat est préparé sur place avec des ingrédients frais du marché central de Sokodé.</div>
+          </div>
+        </div>
+      </div>
+      <div class="scene-meta">
+        <div class="scene-stat"><strong>30+</strong><span>ans d'exp.</span></div>
+        <div class="scene-stat"><strong>50+</strong><span>tables/jour</span></div>
+        <div class="scene-stat"><strong>100%</strong><span>fait maison</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- ════════════════════════════════════════════
+     SECTION COMMANDER — Interface moderne
+     ════════════════════════════════════════════ -->
+<section class="order-section" id="menu">
+ 
+  <!-- En-tête -->
+  <div class="order-header">
+    <div class="order-header-inner">
+      <div class="order-header-text">
+        <div class="sec-tag">Notre carte</div>
+        <h2 class="sec-title">Passez votre commande</h2>
+        <p class="sec-subtitle">Choisissez vos plats, ajoutez-les au panier et commandez en un clic via WhatsApp.</p>
+      </div>
+      <div class="order-header-stats">
+        <div class="order-stat"><strong>24</strong><span>Plats disponibles</span></div>
+        <div class="order-stat"><strong>7j/7</strong><span>7h – 22h</span></div>
+        <div class="order-stat"><strong>🚀</strong><span>Livraison rapide</span></div>
+      </div>
+    </div>
+  </div>
+ 
+  <!-- Layout menu + panier -->
+  <div class="order-layout">
+ 
+    <!-- ─── Colonne gauche : menu ─── -->
+    <div class="order-main">
+ 
+      <!-- Recherche -->
+      <div class="order-search-wrap">
+        <span class="order-search-icon">🔍</span>
+        <input
+          class="order-search-input"
+          id="orderSearchInput"
+          type="search"
+          placeholder="Rechercher un plat, une boisson…"
+          oninput="filterOrderProducts()"
+          aria-label="Rechercher un plat"/>
+      </div>
+ 
+      <!-- Catégories -->
+      <div class="order-cats">
+        <button class="ocat-btn active" onclick="selectOrderCat('all',this)">🍽️ Tout</button>
+        <button class="ocat-btn" onclick="selectOrderCat('plat',this)">🍛 Plats locaux</button>
+        <button class="ocat-btn" onclick="selectOrderCat('fastfood',this)">🍔 Fast-food</button>
+        <button class="ocat-btn" onclick="selectOrderCat('boisson',this)">🥤 Boissons</button>
+        <button class="ocat-btn" onclick="selectOrderCat('dessert',this)">🍮 Desserts</button>
+      </div>
+ 
+      <!-- Titre + compteur -->
+      <div class="order-section-head">
+        <div class="order-section-title" id="orderSectionTitle">Tous les plats</div>
+        <div class="order-section-count" id="orderSectionCount"></div>
+      </div>
+ 
+      <!-- Grille produits (remplie par JS) -->
+      <div id="orderProductsGrid"></div>
+ 
+    </div><!-- /.order-main -->
+ 
+    <!-- ─── Colonne droite : panier ─── -->
+    <aside class="order-cart-panel" id="orderCartPanel">
+ 
+      <div class="order-cart-head">
+        <div class="order-cart-title">
+          🛒 Mon panier
+          <span id="orderCartBadge">0</span>
+        </div>
+        <button id="orderCartCloseBtn" onclick="closeOrderMobileCart()" aria-label="Fermer le panier">✕</button>
+      </div>
+ 
+      <div class="order-cart-items" id="orderCartItems">
+        <div class="ocart-empty">
+          <div class="ocart-empty-icon">🛒</div>
+          <p>Votre panier est vide.<br/>Ajoutez des plats pour commencer.</p>
+          <div> <a href="#menu">retour</a></div>
+        </div>
+       
+      </div>
+ 
+      <div class="order-cart-footer" id="orderCartFooter" style="display:none">
+        <div class="order-cart-summary">
+          <div class="osummary-row">
+            <span>Sous-total</span>
+            <span id="orderSubtotal">0 FCFA</span>
+          </div>
+          <div class="osummary-row">
+            <span>Livraison</span>
+            <span style="color:var(--gold)">Gratuite</span>
+          </div>
+          <div class="osummary-row total">
+            <span>Total</span>
+            <span id="orderTotal">0 FCFA</span>
+          </div>
+        </div>
+ 
+        <!-- Bouton WhatsApp → ouvre le modal avec formulaire -->
+        <button class="btn-order-wa" onclick="openOrderFormFromPanel()">
+          <svg viewBox="0 0 32 32" fill="white" xmlns="http://www.w3.org/2000/svg">
+            <path d="M16 .5C7.44.5.5 7.44.5 16c0 2.83.74 5.48 2.04 7.78L.5 31.5l7.9-2.07A15.42 15.42 0 0016 31.5C24.56 31.5 31.5 24.56 31.5 16S24.56.5 16 .5zm0 28.07a13 13 0 01-6.63-1.82l-.47-.28-4.9 1.29 1.3-4.77-.31-.49A13.02 13.02 0 1116 28.57zm7.18-9.7c-.39-.2-2.32-1.15-2.68-1.28-.36-.13-.62-.2-.88.2s-1.01 1.28-1.24 1.54-.46.3-.85.1a10.7 10.7 0 01-3.15-1.95 11.83 11.83 0 01-2.18-2.72c-.23-.4 0-.62.17-.82.17-.18.39-.46.58-.69.2-.23.26-.39.39-.65.13-.26.07-.49-.03-.69-.1-.2-.88-2.13-1.21-2.92-.32-.77-.64-.67-.88-.68h-.75c-.26 0-.68.1-1.03.49s-1.36 1.33-1.36 3.24 1.39 3.76 1.59 4.02c.2.26 2.74 4.18 6.63 5.86.93.4 1.65.64 2.22.82.93.3 1.78.26 2.45.16.75-.11 2.32-.95 2.65-1.87.33-.91.33-1.7.23-1.86-.1-.16-.36-.26-.75-.46z"/>
+          </svg>
+          Commander via WhatsApp
+        </button>
+ 
+        <button class="btn-order-clear" onclick="orderClearCart()">Vider le panier</button>
+      </div>
+ 
+    </aside><!-- /.order-cart-panel -->
+ 
+  </div><!-- /.order-layout -->
+ 
+</section><!-- /#menu -->
+ 
+<!-- Overlay panier mobile -->
+<div id="orderCartOverlay" onclick="closeOrderMobileCart()"></div>
+ 
+<!-- Bouton flottant panier mobile -->
+<button class="order-mobile-cart-btn" id="orderMobileCartBtn" onclick="openOrderMobileCart()" style="display:none" aria-label="Voir le panier">
+  🛒 Voir mon panier
+  <span id="orderMobileBadge" class="ofloat-badge">0</span>
+  <span class="ofloat-total"></span>
+</button>
+ 
+<!-- ════ GALERIE ════ -->
+<section class="section galerie-section" id="galerie">
+  <div class="sec-header fade-up">
+    <div class="sec-tag">Notre ambiance</div>
+    <h2 class="sec-title">Chez Maman Sani à Sokodé</h2>
+    <p class="sec-subtitle">Découvrez l'atmosphère chaleureuse et conviviale de notre restaurant familial.</p>
+  </div>
+  <div class="gallery-grid fade-up">
+    <div class="gal-item gal-large">
+      <img src="images/Foufou.webp" alt="Foufou traditionnel" loading="lazy"/>
+      <div class="gal-item-overlay"><div class="gal-item-info"><h3>Foufou Traditionnel</h3><p>Préparé à la main chaque jour</p></div></div>
+    </div>
+    <div class="gal-item">
+      <img src="images/Riz-au-Gras.webp" alt="Riz au Gras" loading="lazy"/>
+      <div class="gal-item-overlay"><div class="gal-item-info"><h3>Riz au Gras</h3><p>Notre spécialité maison</p></div></div>
+    </div>
+    <div class="gal-item">
+      <img src="images/Chawarma-Poulet.webp" alt="Chawarma Poulet" loading="lazy"/>
+      <div class="gal-item-overlay"><div class="gal-item-info"><h3>Chawarma Poulet</h3><p>Cuisine fusion moderne</p></div></div>
+    </div>
+    <div class="gal-item">
+      <img src="images/Hamburger.webp" alt="Hamburger Maison" loading="lazy"/>
+      <div class="gal-item-overlay"><div class="gal-item-info"><h3>Hamburger Maison</h3><p>Goût authentique</p></div></div>
+    </div>
+    <div class="gal-item gal-large">
+      <img src="images/Pate-au-Mil.webp" alt="Pâte au Mil" loading="lazy"/>
+      <div class="gal-item-overlay"><div class="gal-item-info"><h3>Pâte au Mil</h3><p>Saveur du terroir togolais</p></div></div>
+    </div>
+    <div class="gal-item">
+      <img src="images/Couscous.webp" alt="Couscous Royal" loading="lazy"/>
+      <div class="gal-item-overlay"><div class="gal-item-info"><h3>Couscous Royal</h3><p>Voyage méditerranéen</p></div></div>
+    </div>
+    <div class="gal-item">
+      <img src="images/Attieke.webp" alt="Attiéké Poisson" loading="lazy"/>
+      <div class="gal-item-overlay"><div class="gal-item-info"><h3>Attiéké Poisson</h3><p>Découverte ivoirienne</p></div></div>
+    </div>
+    <div class="gal-item">
+      <img src="images/Bissap.jpg" alt="Jus de Bissap" loading="lazy"/>
+      <div class="gal-item-overlay"><div class="gal-item-info"><h3>Jus de Bissap</h3><p>Boisson maison du Togo</p></div></div>
+    </div>
+  </div>
+</section>
+ 
+<!-- ════ RÉSERVATION ════ -->
+<section class="section resa-section" id="reservation">
+  <div class="sec-header fade-up">
+    <div class="sec-tag">Réservation</div>
+    <h2 class="sec-title">Réservez votre table</h2>
+  </div>
+  <div class="resa-grid">
+    <div class="resa-img fade-up">
+      <img src="images/fem.jpg" alt="Table restaurant Chez Maman Sani Sokodé" loading="lazy"/>
+    </div>
+    <div class="resa-form fade-up d1">
+      <div class="form-row-2">
+        <div class="fg"><label class="fl" for="r-prenom">Prénom</label><input type="text" class="fi" id="r-prenom" placeholder="Votre prénom" autocomplete="given-name"/></div>
+        <div class="fg"><label class="fl" for="r-nom">Nom</label><input type="text" class="fi" id="r-nom" placeholder="Votre nom" autocomplete="family-name"/></div>
+      </div>
+      <div class="fg"><label class="fl" for="r-tel">Téléphone / WhatsApp *</label><input type="tel" class="fi" id="r-tel" placeholder="93 73 40 52" autocomplete="tel"/></div>
+      <div class="form-row-2">
+        <div class="fg"><label class="fl" for="r-date">Date souhaitée *</label><input type="date" class="fi" id="r-date"/></div>
+        <div class="fg"><label class="fl" for="r-heure">Heure</label><input type="time" class="fi" id="r-heure" value="12:00"/></div>
+      </div>
+      <div class="fg">
+        <label class="fl" for="r-pers">Nombre de personnes</label>
+        <select class="fselect" id="r-pers">
+          <option value="1">1 personne</option>
+          <option value="2" selected>2 personnes</option>
+          <option value="3">3 personnes</option>
+          <option value="4">4 personnes</option>
+          <option value="5-8">5 à 8 personnes</option>
+          <option value="8+">Plus de 8 personnes</option>
+        </select>
+      </div>
+      <div class="fg"><label class="fl" for="r-note">Occasion spéciale (optionnel)</label><textarea class="fta" id="r-note" placeholder="Anniversaire, baptême, réunion d'affaires…"></textarea></div>
+      <button class="btn-orange" onclick="sendResa()" style="align-self:flex-start">Réserver via WhatsApp →</button>
+    </div>
+  </div>
+</section>
+ 
+<!-- ════ LOCALISATION ════ -->
+<section class="section map-section" id="localisation">
+  <div class="sec-header fade-up">
+    <div class="sec-tag">Où nous trouver</div>
+    <h2 class="sec-title">Chez Maman Sani à Sokodé</h2>
+    <p class="sec-subtitle">Situé au cœur de Sokodé, facilement accessible depuis tous les quartiers de la ville.</p>
+  </div>
+  <div class="map-container fade-up">
+    <div class="map-info">
+      <div class="location-card">
+        <div class="location-icon">📍</div>
+        <div class="location-details"><h3>Centre-ville de Sokodé</h3><p>Région Centrale, Togo</p><p>À proximité du marché central</p></div>
+      </div>
+      <div class="location-card">
+        <div class="location-icon">⏰</div>
+        <div class="location-details"><h3>Horaires d'ouverture</h3><p><strong>Lundi – Dimanche</strong></p><p>7h00 – 22h00</p></div>
+      </div>
+      <div class="location-card">
+        <div class="location-icon">🚗</div>
+        <div class="location-details"><h3>Services de livraison</h3><p>Livraison à domicile</p><p>Commande à emporter</p><p>Service traiteur</p></div>
+      </div>
+      <div class="location-card">
+        <div class="location-icon">📞</div>
+        <div class="location-details"><h3>Contact direct</h3><p>WhatsApp : 93 73 40 52</p><p>Commandes 24/7</p></div>
+      </div>
+    </div>
+    <div class="map-frame">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3964.123456789012!2d1.133333!3d8.983333!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zOMKwNTgnMzYuMCJOIDHCsDA4JzAwLjAiRQ!5e0!3m2!1sfr!2stg!4v1703123456789!5m2!1sfr!2stg"
+        width="100%" height="400"
+        style="border:0;border-radius:12px;"
+        allowfullscreen="" loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Localisation de Chez Maman Sani à Sokodé">
+      </iframe>
+      <div class="map-note">
+        <p>📍 <strong>Adresse :</strong> Centre-ville de Sokodé, près du marché central</p>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- ════ FOOTER ════ -->
+<footer id="contact">
+  <div class="footer-logo">Saveurs<span>d'Afrique</span></div>
+  <div class="footer-info">
+    <span>📍 Sokodé, Région Centrale, Togo</span>
+    <span>⏰ Ouvert 7j/7 — 7h à 22h</span>
+    <a href="https://wa.me/22893734052" target="_blank" rel="noopener" style="color:var(--wa);text-decoration:none;">📱 93 73 40 52</a>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Chez Maman Sani – Saveurs d'Afrique. Tous droits réservés.</span>
+  </div>
+</footer>
+ 
+<!-- Bouton WhatsApp flottant -->
+<a href="https://wa.me/22893734052" target="_blank" rel="noopener" class="whatsapp-float" aria-label="Contacter sur WhatsApp">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.67-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.076 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421-7.403h-.004c-1.906 0-3.74.474-5.34 1.371l-.383.223-3.965-.604.616 3.738-.242.384c-.933 1.579-1.425 3.405-1.425 5.326 0 5.827 4.88 10.573 10.882 10.573 2.909 0 5.637-1.111 7.678-3.128 2.041-2.017 3.168-4.71 3.168-7.545 0-5.927-4.88-10.745-10.882-10.745M19.303 27.264h.004c-1.584 0-3.129-.46-4.475-1.327l-.321-.194-3.328.506.514-3.129-.197-.314c-.933-1.458-1.427-3.139-1.427-4.894 0-4.872 4.056-8.839 9.03-8.839 2.164 0 4.199.816 5.73 2.302 1.528 1.484 2.37 3.466 2.37 5.537 0 4.872-4.056 8.839-9.03 8.839"/></svg>
+</a>
+ 
+<!-- Toast -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+ 
+<script src="app.js"></script>
+</body>
+</html>
