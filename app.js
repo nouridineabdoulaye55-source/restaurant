@@ -556,4 +556,98 @@ document.addEventListener('DOMContentLoaded', () => {
  
   /* Animations fade-up */
   document.querySelectorAll('.fade-up').forEach(el => fadeObserver.observe(el));
+});/* ── BOTTOM NAV : activation d'onglet ── */
+function bnavActivate(id) {
+  document.querySelectorAll('.bnav-item').forEach(el => el.classList.remove('active'));
+  const el = document.getElementById(id);
+  if (el) el.classList.add('active');
+}
+ 
+/* ── BOTTOM NAV : suivi scroll automatique ── */
+(function() {
+  const sections = [
+    { id: 'menu',        nav: 'bnav-menu' },
+    { id: 'galerie',     nav: 'bnav-menu' },
+    { id: 'reservation', nav: 'bnav-resa' },
+    { id: 'contact',     nav: 'bnav-contact' },
+  ];
+ 
+  window.addEventListener('scroll', () => {
+    const scrollY = window.scrollY + window.innerHeight / 2;
+    let active = 'bnav-home';
+    sections.forEach(({ id, nav }) => {
+      const el = document.getElementById(id);
+      if (el && el.getBoundingClientRect().top + window.scrollY <= scrollY) {
+        active = nav;
+      }
+    });
+    document.querySelectorAll('.bnav-item').forEach(el => el.classList.remove('active'));
+    const activeEl = document.getElementById(active);
+    if (activeEl) activeEl.classList.add('active');
+  }, { passive: true });
+})();
+ 
+/* ── MISE À JOUR DES BADGES + MINI-BARRE PANIER ── */
+const _origRenderOrderCart = renderOrderCart;
+renderOrderCart = function() {
+  _origRenderOrderCart();
+  updateMobileBadges();
+};
+ 
+function updateMobileBadges() {
+  const items    = Object.entries(cart).filter(([, q]) => q > 0);
+  const totalQty = items.reduce((s, [, q]) => s + q, 0);
+  const total    = items.reduce((s, [id, q]) => s + (PRODUCTS.find(p => p.id == id)?.price || 0) * q, 0);
+ 
+  /* Badge bottom nav panier */
+  const bnavBadge = document.getElementById('bnavBadge');
+  if (bnavBadge) {
+    bnavBadge.textContent = totalQty;
+    bnavBadge.classList.toggle('show', totalQty > 0);
+  }
+ 
+  /* Mini-barre sticky panier */
+  const stickyBar   = document.getElementById('cartStickyBar');
+  const stickyCount = document.getElementById('cartStickyCount');
+  const stickyTotal = document.getElementById('cartStickyTotal');
+ 
+  if (stickyCount) stickyCount.textContent = totalQty;
+  if (stickyTotal) stickyTotal.textContent  = total.toLocaleString('fr-FR') + ' FCFA';
+ 
+  if (stickyBar) {
+    if (totalQty > 0 && window.innerWidth <= 860) {
+      stickyBar.classList.add('show');
+      stickyBar.style.display = 'flex';
+    } else {
+      stickyBar.classList.remove('show');
+      setTimeout(() => {
+        if (!stickyBar.classList.contains('show')) stickyBar.style.display = 'none';
+      }, 300);
+    }
+  }
+}
+ 
+/* ── MASQUER LA MINI-BARRE QUAND LE PANIER EST OUVERT ── */
+const _origOpen  = openOrderMobileCart;
+const _origClose = closeOrderMobileCart;
+ 
+openOrderMobileCart = function() {
+  _origOpen();
+  const bar = document.getElementById('cartStickyBar');
+  if (bar) { bar.classList.remove('show'); setTimeout(() => bar.style.display = 'none', 300); }
+};
+ 
+closeOrderMobileCart = function() {
+  _origClose();
+  updateMobileBadges(); /* réaffiche la barre si le panier a des articles */
+};
+ 
+/* ── RECALCUL AU RESIZE ── */
+window.addEventListener('resize', updateMobileBadges, { passive: true });
+ 
+/* ── INIT ── */
+document.addEventListener('DOMContentLoaded', () => {
+  const stickyBar = document.getElementById('cartStickyBar');
+  if (stickyBar) stickyBar.style.display = 'none';
+  updateMobileBadges();
 });

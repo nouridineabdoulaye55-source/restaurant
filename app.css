@@ -696,6 +696,43 @@ nav.scrolled {
   max-width: 600px;
   line-height: 1.7;
 }
+.btn-call {
+  display: inline-flex;
+  align-items: center;
+  gap: .7rem;
+  background: var(--orange);
+  color: #fff;
+  padding: .95rem 1.2rem;
+  font-size: .8rem;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 999px;
+  transition: filter .2s, transform .2s;
+}
+ 
+.btn-ca {
+  display: inline-flex;
+  align-items: center;
+  gap: .7rem;
+  background: var(--gold);
+  color: #fff;
+  padding: .5rem 1.2rem;
+  font-size: .8rem;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 10px;
+  transition: filter .2s, transform .2s;
+  margin-top: 20px;
+  
+
+}
+.bou{
+  justify-content: space-between;
+}
  
 /* ══════════════════════════════════════
    SECTION HISTOIRE
