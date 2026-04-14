@@ -1,56 +1,105 @@
-/* ════════════════════════════════════════════
-   SAVEURS D'AFRIQUE – Chez Maman Sani, Sokodé
-   app.js – Version finale corrigée
-   ════════════════════════════════════════════ */
+/* ================================================
+   BAR BON COIN — app.js
+   Sokodé, Togo
+   Corrigé & optimisé
+   ================================================ */
  
-/* ══════════════════════════════════════════
-   CATALOGUE PRODUITS
-   ══════════════════════════════════════════ */
 const PRODUCTS = [
-  { id: 1,  name: 'Foufou & Sauce Arachide',      desc: 'Foufou de manioc pilé à la main, sauce arachide maison avec bœuf, épinards et épices du terroir togolais.',    price: 2500, cat: 'plat',     emoji: '🍛', img: 'images/Foufou.webp',                  badge: '⭐ N°1 Sokodé' },
-  { id: 2,  name: 'Riz au Gras de Maman Sani',    desc: 'Riz jollof cuit lentement dans une sauce tomate aux épices du Togo, poulet fermier, légumes de saison.',        price: 3000, cat: 'plat',     emoji: '🥘', img: 'images/Riz-au-Gras.webp',             badge: '🔥 Signature' },
-  { id: 3,  name: 'Poulet Yassa Togolais',         desc: 'Poulet fermier mariné à la moutarde et citron vert, oignons caramélisés, servi avec riz parfumé.',              price: 4000, cat: 'plat',     emoji: '🍖', img: 'images/riz oulet yassa.jpg',          badge: '🔥 Togo' },
-  { id: 4,  name: 'Pâte au Mil & Sauce Légumes',  desc: 'Pâte de farine de mil locale, sauce de légumes verts (gboma dessi), avec poulet ou bœuf selon disponibilité.',  price: 2800, cat: 'plat',     emoji: '🌾', img: 'images/Pate-au-Mil.webp',             badge: '🌾 Terroir' },
-  { id: 5,  name: 'Watchi & Sauce',               desc: "Bouillie de maïs accompagnée d'une sauce aux légumes et à la viande. Un plat traditionnel réconfortant.",       price: 1500, cat: 'plat',     emoji: '🌽', img: 'images/tww.jpg',                      badge: '🌽 Togo' },
-  { id: 6,  name: 'Attiéké Poisson',              desc: 'Semoule de manioc fermentée accompagnée de poisson frais grillé, oignons et sauce pimentée.',                   price: 2800, cat: 'plat',     emoji: '🐟', img: 'images/Attieke.webp',                 badge: '🍚 Afrique' },
-  { id: 7,  name: 'Hamburger Maison',             desc: 'Steak haché frais, cheddar fondu, laitue croquante, tomate et oignons. Servi avec frites dorées et sauce.',      price: 3500, cat: 'fastfood', emoji: '🍔', img: 'images/Hamburger.webp',               badge: '🍔 Américain' },
-  { id: 8,  name: 'Chawarma Poulet Sokodé',       desc: 'Brochettes de poulet marinées aux épices togolaises, grillées au charbon. Frites maison et sauce piment.',       price: 3500, cat: 'fastfood', emoji: '🥙', img: 'images/Chawarma-Poulet.webp',         badge: '🥩 Grillades' },
-  { id: 9,  name: 'Spaghetti au Gras',            desc: 'Pâtes dans une sauce tomate épicée à la togolaise, avec poulet et légumes frais.',                               price: 3200, cat: 'fastfood', emoji: '🍝', img: 'images/spageti gras.jpg',             badge: '🍝 Fusion' },
-  { id: 10, name: 'Spaghetti Bolognaise',         desc: 'Pâtes avec sauce bolognaise maison, bœuf haché frais, tomates et herbes aromatiques.',                           price: 3800, cat: 'fastfood', emoji: '🍜', img: 'images/Spaghetti-Bolognaise.jpg',     badge: '⭐ Favori' },
-  { id: 11, name: 'Couscous Royal',               desc: 'Couscous de semoule fine, légumes variés, merguez et poulet. Un voyage culinaire vers la Méditerranée.',         price: 4200, cat: 'fastfood', emoji: '🍲', img: 'images/Couscous.webp',                badge: '🌍 Méditerranée' },
-  { id: 12, name: 'Riz Blanc Parfumé',            desc: 'Riz basmati au curcuma et cardamome, cuit à la vapeur. Accompagnement idéal pour vos plats principaux.',         price: 800,  cat: 'fastfood', emoji: '🍚', img: 'images/Riz Blanc Parfumé.jpg',        badge: '' },
-  { id: 13, name: 'Jus de Bissap Maison',         desc: "Fleurs d'hibiscus infusées à froid, sucre artisanal et menthe fraîche. La boisson incontournable du Togo.",     price: 500,  cat: 'boisson',  emoji: '🌺', img: 'images/Bissap.jpg',                   badge: '🌺 Maison' },
-  { id: 14, name: 'Jus de Gingembre Frais',       desc: 'Gingembre frais pilé, citron vert, miel artisanal du Togo. Tonifiant et désaltérant, 100% naturel.',            price: 700,  cat: 'boisson',  emoji: '🫚', img: 'images/Gingembre.jpg',                badge: '🫚 Épicé' },
-  { id: 15, name: 'Jus de Tamarin',               desc: 'Tamarin local délayé et sucré, légèrement acidulé et très rafraîchissant sous la chaleur de Sokodé.',           price: 500,  cat: 'boisson',  emoji: '🥤', img: 'images/Tamarin.jpg',                  badge: '🥤 Frais' },
-  { id: 16, name: 'Eau de Coco Fraîche',          desc: 'Eau de coco fraîche directement extraite des noix de coco locales. Naturelle, hydratante et énergétique.',      price: 600,  cat: 'boisson',  emoji: '🥥', img: 'images/Eau-Coco.jpg',                 badge: '🥥 Naturel' },
-  { id: 17, name: 'Bière Locale (Flag, Pilsner)', desc: 'Bières togolaises brassées localement : Flag ou Pilsner. Fraîches et désaltérantes.',                            price: 800,  cat: 'boisson',  emoji: '🍺', img: 'images/Biere-Locale.jpg',             badge: '🍺 Locale' },
-  { id: 18, name: 'Coca-Cola / Sprite / Fanta',   desc: 'Boissons gazeuses internationales : Coca-Cola, Sprite, Fanta. Servies bien fraîches.',                          price: 500,  cat: 'boisson',  emoji: '🥃', img: 'images/Coca-Cola.jpg',                badge: '🥤 Classique' },
-  { id: 19, name: 'Eau Minérale (Cristal)',        desc: 'Eau minérale naturelle Cristal, plate ou gazeuse. Provenant des sources togolaises.',                            price: 300,  cat: 'boisson',  emoji: '💧', img: 'images/Eau Minérale.jpg',             badge: '💧 Pure' },
-  { id: 20, name: 'Sodabi (Alcool de Palme)',      desc: 'Boisson traditionnelle togolaise distillée à partir du vin de palme. Servie en petite dose. 40% vol.',          price: 500,  cat: 'boisson',  emoji: '🇹🇬', img: 'images/Sodabi (Alcool de Palme).jpg', badge: '🇹🇬 Tradition' },
-  { id: 21, name: 'Banane Planteur',              desc: 'Cocktail traditionnel togolais à base de banane plantain mûre, lait concentré et épices locales.',               price: 800,  cat: 'boisson',  emoji: '🍌', img: 'images/Banane-Planteur.jpg',          badge: '🍌 Local' },
-  { id: 22, name: 'Beignets de Mil au Miel',      desc: "Beignets dorés de farine de mil, nappés de miel d'abeilles local de la région centrale du Togo.",               price: 800,  cat: 'dessert',  emoji: '🍯', img: 'images/Beignets-Mil.jpg',             badge: '🍯 Maison' },
-  { id: 23, name: 'Assiette de Fruits Tropicaux', desc: 'Ananas, mangue, papaye et pastèque fraîchement coupés, issus des marchés de Sokodé.',                           price: 1000, cat: 'dessert',  emoji: '🍍', img: 'images/Fruits-Tropicaux.jpg',         badge: '🍍 Frais' },
-  { id: 24, name: 'Délice Coco Togolais',         desc: 'Douceur à la noix de coco râpée, sucre brun de canne et vanille naturelle. Préparée chaque matin.',             price: 1000, cat: 'dessert',  emoji: '🥥', img: 'images/Delice-Coco.jpg',              badge: '🥥 Togo' },
+  /* ── COCKTAILS ── */
+  { id:1,  name:'Mojito Maison',               desc:'Rhum blanc, menthe fraîche, citron vert, eau gazeuse et sirop de canne.',              price:2500, cat:'cocktail', emoji:'🍹', img:'https://images.unsplash.com/photo-1551538827-9c037cb4f32a?w=400&auto=format&fit=crop', badge:'Signature' },
+  { id:2,  name:'Daïquiri Passion',            desc:'Rhum blanc, fruit de la passion, citron vert, sucre de canne. Frais et fruité.',       price:2800, cat:'cocktail', emoji:'🍸', img:'https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=400&auto=format&fit=crop', badge:'Exclusif' },
+  { id:3,  name:'Whisky Sour',                 desc:'Whisky bourbon, citron, sucre, blanc d\'œuf. Un classique revisité.',                  price:3200, cat:'cocktail', emoji:'🥃', img:'https://images.unsplash.com/photo-1569529465841-dfecdab7503b?w=400&auto=format&fit=crop', badge:'' },
+  { id:4,  name:'Piña Colada',                 desc:'Rhum, lait de coco, jus d\'ananas frais. Voyage garanti.',                             price:2800, cat:'cocktail', emoji:'🥥', img:'https://images.unsplash.com/photo-1555636222-cae831e670b3?w=400&auto=format&fit=crop', badge:'' },
+  { id:5,  name:'Sex on the Beach',            desc:'Vodka, liqueur de pêche, jus d\'orange et jus de cranberry.',                          price:3000, cat:'cocktail', emoji:'🌅', img:'https://images.unsplash.com/photo-1470337458703-46ad1756a187?w=400&auto=format&fit=crop', badge:'' },
+  { id:6,  name:'Tequila Sunrise',             desc:'Tequila, jus d\'orange, sirop de grenadine. Magnifique et savoureux.',                  price:2800, cat:'cocktail', emoji:'🌄', img:'https://images.unsplash.com/photo-1561053919-9e6a5d9e4b4b?w=400&auto=format&fit=crop', badge:'' },
+  { id:7,  name:'Aperol Spritz',               desc:'Aperol, Prosecco, eau gazeuse et tranche d\'orange.',                                   price:3500, cat:'cocktail', emoji:'🍊', img:'https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=400&auto=format&fit=crop', badge:'Populaire' },
+ 
+  /* ── BIÈRES ── */
+  { id:8,  name:'Flag Bière (50cl)',            desc:'Bière togolaise Flag. La référence nationale, fraîche et légère.',                     price:800,  cat:'biere',    emoji:'🍺', img:'https://images.unsplash.com/photo-1567696911980-2eed69a46042?w=400&auto=format&fit=crop', badge:'Locale' },
+  { id:9,  name:'Pilsner (50cl)',               desc:'Bière Pilsner togolaise. Ambre, houblonnée, caractère affirmé.',                       price:900,  cat:'biere',    emoji:'🍻', img:'https://images.unsplash.com/photo-1600788886242-5c96aabe3757?w=400&auto=format&fit=crop', badge:'Locale' },
+  { id:10, name:'Heineken (33cl)',              desc:'Bière internationale, blonde, légère et rafraîchissante.',                             price:1200, cat:'biere',    emoji:'🍺', img:'https://images.unsplash.com/photo-1574096079513-d8259312b785?w=400&auto=format&fit=crop', badge:'' },
+  { id:11, name:'Guinness (50cl)',              desc:'Stout irlandaise, robe noire, onctuosité incomparable.',                               price:1500, cat:'biere',    emoji:'🖤', img:'https://images.unsplash.com/photo-1541518763669-27fef04b14ea?w=400&auto=format&fit=crop', badge:'' },
+  { id:12, name:'Bière Pression (pinte)',       desc:'Bière pression sélection du barman. Fraîche à souhait.',                              price:1200, cat:'biere',    emoji:'🍺', img:'https://images.unsplash.com/photo-1567696911980-2eed69a46042?w=400&auto=format&fit=crop', badge:'Draft' },
+ 
+  /* ── SOFTS & JUS ── */
+  { id:13, name:'Jus de Bissap Maison',        desc:'Hibiscus infusé à froid, sucre artisanal, menthe. La boisson togolaise.',              price:500,  cat:'soft',     emoji:'🌺', img:'https://images.unsplash.com/photo-1576867757603-05b134ebc379?w=400&auto=format&fit=crop', badge:'Maison' },
+  { id:14, name:'Jus de Gingembre',            desc:'Gingembre frais, citron vert, miel local. Tonifiant.',                                 price:600,  cat:'soft',     emoji:'🫚', img:'https://images.unsplash.com/photo-1476224203421-9ac39bcb3b28?w=400&auto=format&fit=crop', badge:'Naturel' },
+  { id:15, name:'Jus de Tamarin',              desc:'Tamarin local, légèrement acidulé, très rafraîchissant.',                              price:500,  cat:'soft',     emoji:'🥤', img:'https://images.unsplash.com/photo-1497534446932-c925b458314e?w=400&auto=format&fit=crop', badge:'' },
+  { id:16, name:'Eau de Coco Fraîche',         desc:'Noix de coco locales, naturelle et hydratante.',                                       price:600,  cat:'soft',     emoji:'🥥', img:'https://images.unsplash.com/photo-1555636222-cae831e670b3?w=400&auto=format&fit=crop', badge:'' },
+  { id:17, name:'Coca-Cola / Fanta / Sprite',  desc:'Boissons gazeuses classiques servies bien fraîches.',                                  price:500,  cat:'soft',     emoji:'🧃', img:'https://images.unsplash.com/photo-1554866585-cd94860890b7?w=400&auto=format&fit=crop', badge:'' },
+  { id:18, name:'Eau Minérale (50cl)',          desc:'Eau minérale naturelle plate ou gazeuse.',                                             price:300,  cat:'soft',     emoji:'💧', img:'https://images.unsplash.com/photo-1548839140-29a749e1cf4d?w=400&auto=format&fit=crop', badge:'' },
+ 
+  /* ── PLATS ── */
+  { id:19, name:'Foufou & Sauce Arachide',     desc:'Foufou pilé à la main, sauce arachide maison, bœuf et légumes du marché.',            price:2500, cat:'plat',     emoji:'🍛', img:'https://images.unsplash.com/photo-1604329760661-e71dc83f8f26?w=400&auto=format&fit=crop', badge:'N°1' },
+  { id:20, name:'Riz au Gras',                 desc:'Riz jollof aux épices togolaises, poulet fermier, légumes de saison.',                 price:3000, cat:'plat',     emoji:'🥘', img:'https://images.unsplash.com/photo-1516685304081-68fae4f3e3b3?w=400&auto=format&fit=crop', badge:'Signature' },
+  { id:21, name:'Poulet Braisé & Frites',      desc:'Poulet mariné aux épices, grillé au charbon. Frites maison croustillantes.',          price:4500, cat:'plat',     emoji:'🍗', img:'https://images.unsplash.com/photo-1587593810167-a84920ea0781?w=400&auto=format&fit=crop', badge:'Grillé' },
+  { id:22, name:'Pâte au Mil & Sauce',         desc:'Pâte de farine de mil, sauce légumes verts, poulet ou bœuf au choix.',               price:2800, cat:'plat',     emoji:'🌾', img:'https://images.unsplash.com/photo-1559339352-11d035aa65de?w=400&auto=format&fit=crop', badge:'' },
+  { id:23, name:'Watchi & Sauce Tomate',       desc:'Maïs et haricots cuits ensemble, sauce tomate épicée, viande ou poisson.',            price:1800, cat:'plat',     emoji:'🌽', img:'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400&auto=format&fit=crop', badge:'' },
+ 
+  /* ── SNACKS ── */
+  { id:24, name:'Brochettes de Bœuf (6)',      desc:'Brochettes marinées aux épices locales, grillées au charbon. Sauce piment maison.',   price:2000, cat:'snack',    emoji:'🍢', img:'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=400&auto=format&fit=crop', badge:'Grillé' },
+  { id:25, name:'Alloco (Banane Plantain)',     desc:'Bananes plantains frites, croustillantes. Servies avec sauce piment.',               price:1000, cat:'snack',    emoji:'🍌', img:'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=400&auto=format&fit=crop', badge:'' },
+  { id:26, name:'Arachides Grillées',          desc:'Cacahuètes grillées au sel, idéales pour accompagner votre boisson.',                price:500,  cat:'snack',    emoji:'🥜', img:'https://images.unsplash.com/photo-1573225342350-16731dd9bf83?w=400&auto=format&fit=crop', badge:'' },
+  { id:27, name:'Omelette Maison',             desc:'Œufs frais, oignons, tomates, piment. Servie avec pain grillé.',                     price:1500, cat:'snack',    emoji:'🍳', img:'https://images.unsplash.com/photo-1525351484163-7529414344d8?w=400&auto=format&fit=crop', badge:'' },
+  { id:28, name:'Frites Maison (large)',       desc:'Pommes de terre fraîches, coupées et frites sur place. Sauce maison.',               price:1200, cat:'snack',    emoji:'🍟', img:'https://images.unsplash.com/photo-1576107232684-1279f8fd5e0c?w=400&auto=format&fit=crop', badge:'' },
 ];
  
 const CAT_LABELS = {
-  all:      'Tous les plats',
-  plat:     'Plats locaux',
-  fastfood: 'Fast-food',
-  boisson:  'Boissons',
-  dessert:  'Desserts',
+  all:'Toute la carte',
+  cocktail:'Cocktails',
+  biere:'Bières',
+  soft:'Softs & Jus',
+  plat:'Plats',
+  snack:'Snacks'
 };
  
-/* ══════════════════════════════════════════
-   ÉTAT GLOBAL
-   ══════════════════════════════════════════ */
+/* ── STATE ── */
 let cart        = {};
 let currentCat  = 'all';
 let searchQuery = '';
  
-/* ══════════════════════════════════════════
-   RENDU GRILLE PRODUITS
-   ══════════════════════════════════════════ */
+/* ════════════════════════════════════════
+   HERO SLIDESHOW
+════════════════════════════════════════ */
+let currentSlide  = 0;
+let slideshowTimer = null;
+const SLIDE_INTERVAL = 5000;
+ 
+function goToSlide(index) {
+  const slides = document.querySelectorAll('.hero-slide');
+  const dots   = document.querySelectorAll('.hero-dot');
+  if (!slides.length) return;
+ 
+  // Enlève "active" sur le slide courant
+  slides[currentSlide].classList.remove('active');
+  slides[currentSlide].classList.add('leaving');
+  dots[currentSlide]?.classList.remove('active');
+ 
+  // Transition
+  const prev = currentSlide;
+  setTimeout(() => { slides[prev].classList.remove('leaving'); }, 1200);
+ 
+  currentSlide = (index + slides.length) % slides.length;
+ 
+  slides[currentSlide].classList.add('active');
+  dots[currentSlide]?.classList.add('active');
+ 
+  // Relance le timer
+  clearInterval(slideshowTimer);
+  slideshowTimer = setInterval(nextSlide, SLIDE_INTERVAL);
+}
+ 
+function nextSlide() { goToSlide(currentSlide + 1); }
+ 
+function initSlideshow() {
+  const slides = document.querySelectorAll('.hero-slide');
+  if (!slides.length) return;
+  slideshowTimer = setInterval(nextSlide, SLIDE_INTERVAL);
+}
+ 
+/* ════════════════════════════════════════
+   RENDU PRODUITS
+════════════════════════════════════════ */
 function renderProducts() {
   const grid = document.getElementById('orderProductsGrid');
   if (!grid) return;
@@ -58,21 +107,24 @@ function renderProducts() {
   const filtered = PRODUCTS.filter(p => {
     const matchCat    = currentCat === 'all' || p.cat === currentCat;
     const q           = searchQuery.toLowerCase();
-    const matchSearch = !q || p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q);
+    const matchSearch = !q
+      || p.name.toLowerCase().includes(q)
+      || p.desc.toLowerCase().includes(q)
+      || CAT_LABELS[p.cat]?.toLowerCase().includes(q);
     return matchCat && matchSearch;
   });
  
   const titleEl = document.getElementById('orderSectionTitle');
   const countEl = document.getElementById('orderSectionCount');
-  if (titleEl) titleEl.textContent = CAT_LABELS[currentCat] || 'Tous les plats';
-  if (countEl) countEl.textContent = filtered.length + ' plat' + (filtered.length !== 1 ? 's' : '');
+  if (titleEl) titleEl.textContent = CAT_LABELS[currentCat] || 'Toute la carte';
+  if (countEl) countEl.textContent = filtered.length + ' article' + (filtered.length !== 1 ? 's' : '');
  
   if (filtered.length === 0) {
-    grid.innerHTML = `
-      <div class="order-no-results">
-        <span class="order-no-results-icon">🔍</span>
-        <p>Aucun résultat pour « <strong>${searchQuery}</strong> »</p>
-      </div>`;
+    grid.innerHTML = `<div class="order-no-results">
+      <span class="order-no-results-icon">🔍</span>
+      <p>Aucun résultat pour « <strong>${escapeHtml(searchQuery)}</strong> »</p>
+      <p style="margin-top:.5rem;font-size:.8rem">Essayez un autre mot-clé ou catégorie.</p>
+    </div>`;
     return;
   }
  
@@ -80,30 +132,27 @@ function renderProducts() {
     const qty    = cart[p.id] || 0;
     const inCart = qty > 0;
     return `
-    <div class="order-card ${inCart ? 'in-cart' : ''}" id="ocard-${p.id}">
+    <div class="order-card ${inCart ? 'in-cart' : ''}" id="ocard-${p.id}" role="listitem">
       <div class="order-card-img-wrap">
-        <img class="order-card-img"
-             src="${p.img}"
-             alt="${p.name}"
-             loading="lazy"
-             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+        <img
+          class="order-card-img"
+          src="${p.img}"
+          alt="${escapeHtml(p.name)}"
+          loading="lazy"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+        />
         <div class="order-card-emoji-fallback" style="display:none">${p.emoji}</div>
-        ${p.badge ? `<div class="order-card-badge">${p.badge}</div>` : ''}
-        ${inCart ? `<div class="order-card-in-cart-dot"></div>` : ''}
+        ${p.badge ? `<div class="order-card-badge">${escapeHtml(p.badge)}</div>` : ''}
+        ${inCart ? `<div class="order-card-in-cart-dot" aria-hidden="true"></div>` : ''}
       </div>
       <div class="order-card-body">
-        <div class="order-card-cat">${CAT_LABELS[p.cat]}</div>
-        <div class="order-card-name">${p.name}</div>
-        <div class="order-card-desc">${p.desc}</div>
+        <div class="order-card-cat">${escapeHtml(CAT_LABELS[p.cat])}</div>
+        <div class="order-card-name">${escapeHtml(p.name)}</div>
+        <div class="order-card-desc">${escapeHtml(p.desc)}</div>
         <div class="order-card-footer">
-          <div class="order-card-price">${p.price.toLocaleString('fr-FR')} <sup>FCFA</sup></div>
+          <div class="order-card-price">${p.price.toLocaleString('fr-FR')}&nbsp;<sup>FCFA</sup></div>
           <div class="order-qty-control" id="oqty-${p.id}">
-            ${inCart
-              ? `<button class="oqty-btn" onclick="orderChangeQty(${p.id},-1)" aria-label="Diminuer">−</button>
-                 <span class="oqty-val">${qty}</span>
-                 <button class="oqty-btn" onclick="orderChangeQty(${p.id},1)" aria-label="Augmenter">+</button>`
-              : `<button class="oqty-btn add-first" onclick="orderChangeQty(${p.id},1)">+ Ajouter</button>`
-            }
+            ${renderQtyControl(p.id, qty)}
           </div>
         </div>
       </div>
@@ -111,40 +160,43 @@ function renderProducts() {
   }).join('');
 }
  
-/* ══════════════════════════════════════════
-   RENDU PANIER — MET À JOUR TOUS LES BADGES
-   (nav desktop, drawer mobile, bouton flottant)
-   ══════════════════════════════════════════ */
+function renderQtyControl(id, qty) {
+  if (qty > 0) {
+    return `<button class="oqty-btn" onclick="orderChangeQty(${id},-1)" aria-label="Diminuer la quantité">−</button>
+            <span class="oqty-val" aria-live="polite">${qty}</span>
+            <button class="oqty-btn" onclick="orderChangeQty(${id},1)" aria-label="Augmenter la quantité">+</button>`;
+  }
+  return `<button class="oqty-btn add-first" onclick="orderChangeQty(${id},1)" aria-label="Ajouter au panier">+ Ajouter</button>`;
+}
+ 
+/* ════════════════════════════════════════
+   RENDU PANIER
+════════════════════════════════════════ */
 function renderOrderCart() {
   const items    = Object.entries(cart).filter(([, q]) => q > 0);
   const total    = items.reduce((s, [id, q]) => s + (PRODUCTS.find(p => p.id == id)?.price || 0) * q, 0);
   const totalQty = items.reduce((s, [, q]) => s + q, 0);
  
-  /* ── Tous les badges quantité ── */
-  const badgeIds = ['orderCartBadge', 'orderMobileBadge', 'navCartCount', 'drawerCartBadge'];
-  badgeIds.forEach(elId => {
+  /* Badges */
+  ['orderCartBadge', 'orderMobileBadge', 'navCartCount', 'drawerCartBadge'].forEach(elId => {
     const el = document.getElementById(elId);
     if (!el) return;
-    el.textContent   = totalQty;
+    el.textContent = totalQty;
     el.style.display = totalQty > 0 ? 'inline-flex' : 'none';
   });
  
-  /* ── Bouton panier dans la NAV (desktop) ── */
-  const navCartBtn = document.getElementById('navCartBtn');
-  if (navCartBtn) {
-    navCartBtn.style.display = totalQty > 0 ? 'inline-flex' : 'none';
-  }
+  /* Bouton nav panier */
+  const navBtn = document.getElementById('navCartBtn');
+  if (navBtn) navBtn.style.display = totalQty > 0 ? 'inline-flex' : 'none';
  
-  /* ── Bouton flottant mobile ── */
+  /* Bouton flottant mobile */
   const floatBtn = document.getElementById('orderMobileCartBtn');
   if (floatBtn) {
-    const shouldShow = totalQty > 0 && window.innerWidth <= 960;
-    floatBtn.style.display = shouldShow ? 'flex' : 'none';
-    const floatTotal = floatBtn.querySelector('.ofloat-total');
-    if (floatTotal) floatTotal.textContent = total.toLocaleString('fr-FR') + ' FCFA';
+    const show = totalQty > 0 && window.innerWidth <= 960;
+    floatBtn.style.display = show ? 'flex' : 'none';
   }
  
-  /* ── Totaux dans le panneau ── */
+  /* Totaux */
   const subtotalEl = document.getElementById('orderSubtotal');
   const totalEl    = document.getElementById('orderTotal');
   if (subtotalEl) subtotalEl.textContent = total.toLocaleString('fr-FR') + ' FCFA';
@@ -155,11 +207,10 @@ function renderOrderCart() {
   if (!itemsEl) return;
  
   if (items.length === 0) {
-    itemsEl.innerHTML = `
-      <div class="ocart-empty">
-        <div class="ocart-empty-icon">🛒</div>
-        <p>Votre panier est vide.<br/>Ajoutez des plats pour commencer.</p>
-      </div>`;
+    itemsEl.innerHTML = `<div class="ocart-empty">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="40" height="40" aria-hidden="true" style="opacity:.3"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 001.98 1.61h9.72a2 2 0 001.98-1.61L23 6H6"/></svg>
+      <p>Votre panier est vide.<br/>Commencez à commander.</p>
+    </div>`;
     if (footerEl) footerEl.style.display = 'none';
     return;
   }
@@ -168,30 +219,33 @@ function renderOrderCart() {
   itemsEl.innerHTML = items.map(([id, qty]) => {
     const p = PRODUCTS.find(x => x.id == id);
     if (!p) return '';
-    return `
-    <div class="ocart-item">
-      <div class="ocart-item-emoji">${p.emoji}</div>
+    return `<div class="ocart-item">
+      <div class="ocart-item-emoji" aria-hidden="true">${p.emoji}</div>
       <div class="ocart-item-info">
-        <div class="ocart-item-name">${p.name}</div>
+        <div class="ocart-item-name">${escapeHtml(p.name)}</div>
         <div class="ocart-item-price">${(p.price * qty).toLocaleString('fr-FR')} FCFA</div>
       </div>
       <div class="ocart-item-qty">
         <button class="ocqty-btn" onclick="orderChangeQty(${p.id},-1)" aria-label="Diminuer">−</button>
-        <span class="ocqty-val">${qty}</span>
+        <span class="ocqty-val" aria-live="polite">${qty}</span>
         <button class="ocqty-btn" onclick="orderChangeQty(${p.id},1)" aria-label="Augmenter">+</button>
       </div>
     </div>`;
   }).join('');
 }
  
-/* ══════════════════════════════════════════
+/* ════════════════════════════════════════
    MODIFIER QUANTITÉ
-   ══════════════════════════════════════════ */
+════════════════════════════════════════ */
 function orderChangeQty(id, delta) {
   const current = cart[id] || 0;
   const next    = Math.max(0, current + delta);
-  if (next === 0) delete cart[id];
-  else cart[id] = next;
+ 
+  if (next === 0) {
+    delete cart[id];
+  } else {
+    cart[id] = next;
+  }
  
   const qty    = cart[id] || 0;
   const cardEl = document.getElementById('ocard-' + id);
@@ -199,40 +253,38 @@ function orderChangeQty(id, delta) {
   if (cardEl) {
     cardEl.classList.toggle('in-cart', qty > 0);
  
+    /* Point vert */
     let dot = cardEl.querySelector('.order-card-in-cart-dot');
     if (qty > 0 && !dot) {
       dot = document.createElement('div');
       dot.className = 'order-card-in-cart-dot';
+      dot.setAttribute('aria-hidden', 'true');
       cardEl.querySelector('.order-card-img-wrap').appendChild(dot);
     } else if (qty === 0 && dot) {
       dot.remove();
     }
  
+    /* Contrôle quantité */
     const qtyCtrl = document.getElementById('oqty-' + id);
-    if (qtyCtrl) {
-      qtyCtrl.innerHTML = qty > 0
-        ? `<button class="oqty-btn" onclick="orderChangeQty(${id},-1)" aria-label="Diminuer">−</button>
-           <span class="oqty-val">${qty}</span>
-           <button class="oqty-btn" onclick="orderChangeQty(${id},1)" aria-label="Augmenter">+</button>`
-        : `<button class="oqty-btn add-first" onclick="orderChangeQty(${id},1)">+ Ajouter</button>`;
-    }
+    if (qtyCtrl) qtyCtrl.innerHTML = renderQtyControl(id, qty);
   }
  
   renderOrderCart();
  
+  /* Toast ajout */
   if (delta > 0 && current === 0) {
     const p = PRODUCTS.find(x => x.id === id);
-    if (p) showToast('✅ ' + p.name + ' ajouté au panier !');
+    if (p) showToast('✓ ' + p.name + ' ajouté');
   }
 }
  
-/* ══════════════════════════════════════════
-   FILTRES
-   ══════════════════════════════════════════ */
+/* ════════════════════════════════════════
+   FILTRES & RECHERCHE
+════════════════════════════════════════ */
 function selectOrderCat(cat, btn) {
   currentCat = cat;
   document.querySelectorAll('.ocat-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
+  if (btn) btn.classList.add('active');
   renderProducts();
 }
  
@@ -241,22 +293,23 @@ function filterOrderProducts() {
   renderProducts();
 }
  
-/* ══════════════════════════════════════════
+/* ════════════════════════════════════════
    VIDER LE PANIER
-   ══════════════════════════════════════════ */
+════════════════════════════════════════ */
 function orderClearCart() {
   if (!confirm('Vider le panier ?')) return;
   cart = {};
   renderProducts();
   renderOrderCart();
+  showToast('🗑 Panier vidé');
 }
  
-/* ══════════════════════════════════════════
-   MODAL WHATSAPP
-   ══════════════════════════════════════════ */
+/* ════════════════════════════════════════
+   MODAL COMMANDE WHATSAPP
+════════════════════════════════════════ */
 function openOrderFormFromPanel() {
   if (Object.keys(cart).length === 0) {
-    showToast('⚠️ Votre panier est vide !');
+    showToast('⚠ Votre panier est vide');
     return;
   }
   closeOrderMobileCart();
@@ -265,22 +318,23 @@ function openOrderFormFromPanel() {
   const items = Object.entries(cart).filter(([, q]) => q > 0);
   const total = items.reduce((s, [id, q]) => s + (PRODUCTS.find(p => p.id == id)?.price || 0) * q, 0);
  
-  let html = '<h4>🛒 Récapitulatif de votre commande</h4>';
+  let html = '<h4>Récapitulatif</h4>';
   items.forEach(([id, qty]) => {
     const p = PRODUCTS.find(x => x.id == id);
     if (!p) return;
     html += `<div class="recap-item">
-      <span style="font-size:1.2rem">${p.emoji}</span>
-      <div>
-        <span>${p.name} × ${qty}</span><br/>
-        <span style="color:var(--gold)">${(p.price * qty).toLocaleString('fr-FR')} FCFA</span>
+      <span style="font-size:1.1rem">${p.emoji}</span>
+      <div style="flex:1;min-width:0">
+        <span>${escapeHtml(p.name)} × ${qty}</span><br/>
+        <span style="color:var(--accent)">${(p.price * qty).toLocaleString('fr-FR')} FCFA</span>
       </div>
     </div>`;
   });
   html += `<div class="recap-total">
-    <span>Total à payer</span>
+    <span>Total</span>
     <span>${total.toLocaleString('fr-FR')} FCFA</span>
   </div>`;
+ 
   if (recap) recap.innerHTML = html;
  
   document.getElementById('orderModalOverlay')?.classList.add('open');
@@ -288,30 +342,27 @@ function openOrderFormFromPanel() {
   document.body.style.overflow = 'hidden';
 }
  
-function openOrderForm() { openOrderFormFromPanel(); }
- 
 function closeOrderForm() {
   document.getElementById('orderModalOverlay')?.classList.remove('open');
   document.getElementById('orderModal')?.classList.remove('open');
   document.body.style.overflow = '';
 }
  
-/* ══════════════════════════════════════════
-   VALIDER + ENVOYER WHATSAPP
-   ══════════════════════════════════════════ */
+/* ════════════════════════════════════════
+   VALIDER & ENVOYER WHATSAPP
+════════════════════════════════════════ */
 function validateAndOrder() {
-  document.querySelectorAll('.fi.error, .fselect.error, .fta.error')
-    .forEach(el => el.classList.remove('error'));
-  document.querySelectorAll('.field-error')
-    .forEach(el => el.remove());
+  /* Réinitialiser les erreurs */
+  document.querySelectorAll('.fi.error, .fselect.error').forEach(el => el.classList.remove('error'));
+  document.querySelectorAll('.field-error').forEach(el => el.remove());
  
-  const prenom   = (document.getElementById('o-prenom')?.value   || '').trim();
-  const nom      = (document.getElementById('o-nom')?.value      || '').trim();
-  const tel      = (document.getElementById('o-tel')?.value      || '').trim();
-  const adresse  = (document.getElementById('o-adresse')?.value  || '').trim();
-  const paiement = document.getElementById('o-paiement')?.value  || 'cash';
-  const type     = document.getElementById('o-type')?.value      || 'livraison';
-  const note     = (document.getElementById('o-note')?.value     || '').trim();
+  const prenom   = (document.getElementById('o-prenom')?.value  || '').trim();
+  const nom      = (document.getElementById('o-nom')?.value     || '').trim();
+  const tel      = (document.getElementById('o-tel')?.value     || '').trim();
+  const adresse  = (document.getElementById('o-adresse')?.value || '').trim();
+  const paiement = document.getElementById('o-paiement')?.value || 'cash';
+  const type     = document.getElementById('o-type')?.value     || 'livraison';
+  const note     = (document.getElementById('o-note')?.value    || '').trim();
  
   let valid = true;
  
@@ -324,176 +375,184 @@ function validateAndOrder() {
     span.textContent = msg;
     el.parentNode.appendChild(span);
     valid = false;
+    el.focus();
   }
  
-  if (!prenom)  markError('o-prenom', 'Le prénom est requis');
-  if (!nom)     markError('o-nom',    'Le nom est requis');
-  if (!tel)     markError('o-tel',    'Le téléphone est requis');
-  else if (!/^[0-9\s+\-]{6,15}$/.test(tel)) markError('o-tel', 'Numéro invalide');
-  if (!adresse) markError('o-adresse', "L'adresse est requise");
+  if (!prenom)   markError('o-prenom', 'Prénom requis');
+  if (!nom)      markError('o-nom',    'Nom requis');
+  if (!tel) {
+    markError('o-tel', 'Téléphone requis');
+  } else if (!/^[0-9\s+\-]{6,15}$/.test(tel)) {
+    markError('o-tel', 'Numéro invalide (ex : 93 73 40 52)');
+  }
+  if (!adresse)  markError('o-adresse', 'Adresse requise');
  
   if (!valid) return;
  
   const items = Object.entries(cart).filter(([, q]) => q > 0);
-  if (items.length === 0) { alert('⚠️ Votre panier est vide !'); return; }
+  if (items.length === 0) { showToast('⚠ Panier vide'); return; }
  
   const total = items.reduce((s, [id, q]) => s + (PRODUCTS.find(p => p.id == id)?.price || 0) * q, 0);
  
-  const typeLabels = { livraison: 'Livraison à domicile', surplace: 'Sur place', emporter: 'À emporter' };
-  const paiLabels  = { cash: 'Cash à la livraison', flooz: 'Flooz (Togocel)', tmoney: 'T-Money', surplace: 'Paiement sur place' };
+  const typeLabels = { livraison:'Livraison domicile', surplace:'Sur place', emporter:'À emporter' };
+  const paiLabels  = { cash:'Cash à la livraison', flooz:'Flooz (Togocel)', tmoney:'T-Money', surplace:'Sur place' };
  
-  let msg = `🍽️ *Commande – Chez Maman Sani (Sokodé)*\n\n`;
+  let msg = `🍻 *Commande – Bar Bon Coin (Sokodé)*\n\n`;
   msg += `👤 *Client :* ${prenom} ${nom}\n`;
-  msg += `📞 *Téléphone :* ${tel}\n`;
+  msg += `📞 *Tél :* ${tel}\n`;
   msg += `📍 *Adresse :* ${adresse}\n`;
   msg += `🚚 *Type :* ${typeLabels[type] || type}\n`;
   msg += `💳 *Paiement :* ${paiLabels[paiement] || paiement}\n`;
   if (note) msg += `📝 *Note :* ${note}\n`;
-  msg += `\n━━━━━━━━━━━━━━━━━\n`;
-  msg += `🛒 *Articles commandés :*\n\n`;
+  msg += `\n━━━━━━━━━━━━━━━\n🛒 *Articles :*\n\n`;
+ 
   items.forEach(([id, qty]) => {
     const p = PRODUCTS.find(x => x.id == id);
     if (!p) return;
     msg += `▸ ${p.emoji} ${p.name} × ${qty} — ${(p.price * qty).toLocaleString('fr-FR')} FCFA\n`;
   });
-  msg += `\n━━━━━━━━━━━━━━━━━\n`;
-  msg += `💰 *TOTAL : ${total.toLocaleString('fr-FR')} FCFA*\n\n`;
-  msg += `Merci de confirmer ma commande ! 🙏`;
+ 
+  msg += `\n━━━━━━━━━━━━━━━\n💰 *TOTAL : ${total.toLocaleString('fr-FR')} FCFA*\n\nMerci ! 🙏`;
  
   window.open('https://wa.me/22893734052?text=' + encodeURIComponent(msg), '_blank');
- 
   closeOrderForm();
   cart = {};
   renderProducts();
   renderOrderCart();
-  showToast('Commande envoyée avec succès ! ✅');
+  showToast('🎉 Commande envoyée !');
 }
  
-/* ══════════════════════════════════════════
-   PANNEAU PANIER MOBILE — OPEN / CLOSE
-   ══════════════════════════════════════════ */
+/* ════════════════════════════════════════
+   PANIER MOBILE (PANNEAU LATÉRAL)
+════════════════════════════════════════ */
 function openOrderMobileCart() {
-  const panel    = document.getElementById('orderCartPanel');
-  const overlay  = document.getElementById('orderCartOverlay');
+  const panel   = document.getElementById('orderCartPanel');
+  const overlay = document.getElementById('orderCartOverlay');
   const closeBtn = document.getElementById('orderCartCloseBtn');
-  if (panel)   { panel.classList.add('mobile-open'); }
-  if (overlay) {
-    overlay.style.display = 'block';
-    overlay.style.pointerEvents = 'all';
-    setTimeout(() => overlay.classList.add('open'), 10);
-  }
+ 
+  if (panel)    panel.classList.add('mobile-open');
+  if (overlay)  { overlay.style.display = 'block'; overlay.style.pointerEvents = 'all'; setTimeout(() => overlay.classList.add('open'), 10); }
   if (closeBtn) closeBtn.style.display = 'flex';
   document.body.style.overflow = 'hidden';
 }
  
 function closeOrderMobileCart() {
-  const panel    = document.getElementById('orderCartPanel');
-  const overlay  = document.getElementById('orderCartOverlay');
+  const panel   = document.getElementById('orderCartPanel');
+  const overlay = document.getElementById('orderCartOverlay');
   const closeBtn = document.getElementById('orderCartCloseBtn');
-  if (panel)   panel.classList.remove('mobile-open');
-  if (overlay) {
-    overlay.classList.remove('open');
-    overlay.style.pointerEvents = 'none';
-    setTimeout(() => { overlay.style.display = 'none'; }, 300);
-  }
+ 
+  if (panel)    panel.classList.remove('mobile-open');
+  if (overlay)  { overlay.classList.remove('open'); overlay.style.pointerEvents = 'none'; setTimeout(() => overlay.style.display = 'none', 300); }
   if (closeBtn) closeBtn.style.display = 'none';
   document.body.style.overflow = '';
 }
  
-/* ══════════════════════════════════════════
-   RÉSERVATION VIA WHATSAPP
-   ══════════════════════════════════════════ */
+/* ════════════════════════════════════════
+   RÉSERVATION WHATSAPP
+════════════════════════════════════════ */
 function sendResa() {
-  const tel  = (document.getElementById('r-tel')?.value  || '').trim();
-  const date = (document.getElementById('r-date')?.value || '').trim();
- 
-  if (!tel)  { alert('⚠️ Veuillez renseigner votre numéro de téléphone.'); document.getElementById('r-tel')?.focus();  return; }
-  if (!date) { alert('⚠️ Veuillez choisir une date de réservation.');       document.getElementById('r-date')?.focus(); return; }
-  if (!/^[0-9\s+\-]{6,15}$/.test(tel)) { alert('⚠️ Numéro de téléphone invalide.'); return; }
- 
+  const tel    = (document.getElementById('r-tel')?.value  || '').trim();
+  const date   = (document.getElementById('r-date')?.value || '').trim();
   const prenom = (document.getElementById('r-prenom')?.value || '').trim();
-  const nom    = (document.getElementById('r-nom')?.value    || '').trim();
-  const heure  = document.getElementById('r-heure')?.value   || '12:00';
-  const pers   = document.getElementById('r-pers')?.value    || '2';
-  const note   = (document.getElementById('r-note')?.value   || '').trim();
+  const nom    = (document.getElementById('r-nom')?.value   || '').trim();
+  const heure  = document.getElementById('r-heure')?.value  || '20:00';
+  const pers   = document.getElementById('r-pers')?.value   || '2';
+  const note   = (document.getElementById('r-note')?.value  || '').trim();
  
-  let msg = `🍽️ *Réservation – Chez Maman Sani (Sokodé)*\n\n`;
-  msg += `👤 *Nom :* ${prenom} ${nom}\n`;
+  if (!tel)  { showToast('⚠ Téléphone requis'); document.getElementById('r-tel')?.focus(); return; }
+  if (!date) { showToast('⚠ Date requise');      document.getElementById('r-date')?.focus(); return; }
+ 
+  /* Formatage date lisible */
+  let dateFormatee = date;
+  try {
+    dateFormatee = new Date(date + 'T00:00:00').toLocaleDateString('fr-FR', { weekday:'long', year:'numeric', month:'long', day:'numeric' });
+  } catch(e) { /* keep raw */ }
+ 
+  let msg = `🍻 *Réservation – Bar Bon Coin*\n\n`;
+  if (prenom || nom) msg += `👤 *Nom :* ${prenom} ${nom}\n`;
   msg += `📞 *Tél :* ${tel}\n`;
-  msg += `📅 *Date :* ${date} à ${heure}\n`;
+  msg += `📅 *Date :* ${dateFormatee} à ${heure}\n`;
   msg += `👥 *Personnes :* ${pers}\n`;
   msg += `📝 *Note :* ${note || 'Aucune'}`;
  
   window.open('https://wa.me/22893734052?text=' + encodeURIComponent(msg), '_blank');
+  showToast('✓ Demande de réservation envoyée !');
 }
  
-/* ══════════════════════════════════════════
-   NAVIGATION MOBILE
-   ══════════════════════════════════════════ */
+/* ════════════════════════════════════════
+   NAVIGATION MOBILE (DRAWER)
+════════════════════════════════════════ */
 function setMenuState(open) {
   const drawer  = document.getElementById('mobileDrawer');
   const overlay = document.getElementById('drawerOverlay');
   const burger  = document.getElementById('hamburger');
+ 
   drawer?.classList.toggle('active', open);
   overlay?.classList.toggle('active', open);
   burger?.classList.toggle('open', open);
   burger?.setAttribute('aria-expanded', String(open));
+  burger?.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
   document.body.style.overflow = open ? 'hidden' : '';
 }
+ 
 function toggleMenu() {
   setMenuState(!document.getElementById('mobileDrawer')?.classList.contains('active'));
 }
 function closeMenu() { setMenuState(false); }
  
-/* ══════════════════════════════════════════
-   TOAST NOTIFICATION
-   ══════════════════════════════════════════ */
+/* ════════════════════════════════════════
+   TOAST NOTIFICATIONS
+════════════════════════════════════════ */
 function showToast(msg) {
   const t = document.getElementById('toast');
   if (!t) return;
   t.textContent = msg;
   t.classList.add('show');
   clearTimeout(t._timer);
-  t._timer = setTimeout(() => t.classList.remove('show'), 2600);
+  t._timer = setTimeout(() => t.classList.remove('show'), 2800);
 }
  
-/* ══════════════════════════════════════════
-   CARROUSEL HERO
-   ══════════════════════════════════════════ */
-let currentSlide     = 0;
-let carouselInterval = null;
-const CAROUSEL_DELAY = 2500;
+/* ════════════════════════════════════════
+   UTILITAIRE — Échapper le HTML
+════════════════════════════════════════ */
+function escapeHtml(str) {
+  if (!str) return '';
+  return str
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
  
-function updateCarousel() {
-  const imgs = document.querySelectorAll('.carousel-img');
-  const dots = document.querySelectorAll('.carousel-dot');
-  if (!imgs.length) return;
-  imgs.forEach(img => img.classList.remove('active'));
-  dots.forEach(dot => { dot.classList.remove('active'); dot.setAttribute('aria-selected', 'false'); });
-  imgs[currentSlide].classList.add('active');
-  if (dots[currentSlide]) {
-    dots[currentSlide].classList.add('active');
-    dots[currentSlide].setAttribute('aria-selected', 'true');
+/* ════════════════════════════════════════
+   ÉVÉNEMENTS GLOBAUX
+════════════════════════════════════════ */
+ 
+/* Scroll — nav sticky */
+window.addEventListener('scroll', () => {
+  document.getElementById('mainNav')?.classList.toggle('scrolled', window.scrollY > 30);
+}, { passive: true });
+ 
+/* Resize */
+window.addEventListener('resize', () => {
+  if (window.innerWidth > 860) closeMenu();
+  if (window.innerWidth > 960) closeOrderMobileCart();
+  renderOrderCart();
+}, { passive: true });
+ 
+/* Escape */
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    closeMenu();
+    closeOrderForm();
+    closeOrderMobileCart();
   }
-}
+});
  
-function nextSlide() {
-  const total = document.querySelectorAll('.carousel-img').length;
-  if (!total) return;
-  currentSlide = (currentSlide + 1) % total;
-  updateCarousel();
-}
- 
-function goToSlide(n) {
-  currentSlide = n;
-  updateCarousel();
-  clearInterval(carouselInterval);
-  carouselInterval = setInterval(nextSlide, CAROUSEL_DELAY);
-}
- 
-/* ══════════════════════════════════════════
-   ANIMATIONS SCROLL (fade-up)
-   ══════════════════════════════════════════ */
+/* ════════════════════════════════════════
+   ANIMATIONS INTERSECTION OBSERVER
+════════════════════════════════════════ */
 const fadeObserver = new IntersectionObserver(entries => {
   entries.forEach(e => {
     if (e.isIntersecting) {
@@ -503,151 +562,32 @@ const fadeObserver = new IntersectionObserver(entries => {
   });
 }, { threshold: 0.08 });
  
-/* ══════════════════════════════════════════
-   SCROLL → nav scrolled
-   ══════════════════════════════════════════ */
-window.addEventListener('scroll', () => {
-  document.getElementById('mainNav')?.classList.toggle('scrolled', window.scrollY > 30);
-});
- 
-/* ══════════════════════════════════════════
-   RESIZE
-   ══════════════════════════════════════════ */
-window.addEventListener('resize', () => {
-  if (window.innerWidth > 860) { closeMenu(); }
-  if (window.innerWidth > 960) { closeOrderMobileCart(); }
-  renderOrderCart(); /* recalcule l'affichage du bouton flottant */
-});
- 
-/* ══════════════════════════════════════════
-   TOUCHE ÉCHAP
-   ══════════════════════════════════════════ */
-document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') {
-    closeMenu();
-    closeOrderForm();
-    closeOrderMobileCart();
-  }
-});
- 
-/* ══════════════════════════════════════════
+/* ════════════════════════════════════════
    INITIALISATION
-   ══════════════════════════════════════════ */
+════════════════════════════════════════ */
 document.addEventListener('DOMContentLoaded', () => {
+  /* Produits & panier */
+  renderProducts();
+  renderOrderCart();
  
-  /* Carrousel */
-  const imgs = document.querySelectorAll('.carousel-img');
-  if (imgs.length > 0) {
-    updateCarousel();
-    carouselInterval = setInterval(nextSlide, CAROUSEL_DELAY);
-  }
+  /* Slideshow hero */
+  initSlideshow();
  
-  /* Date réservation : min = aujourd'hui */
+  /* Animations fade-up */
+  document.querySelectorAll('.fade-up').forEach(el => fadeObserver.observe(el));
+ 
+  /* Date min réservation = aujourd'hui */
   const rDateEl = document.getElementById('r-date');
   if (rDateEl) {
-    const today   = new Date().toISOString().split('T')[0];
+    const today = new Date().toISOString().split('T')[0];
     rDateEl.min   = today;
     rDateEl.value = today;
   }
  
-  /* Init interface de commande */
-  renderProducts();
-  renderOrderCart();
- 
-  /* Animations fade-up */
-  document.querySelectorAll('.fade-up').forEach(el => fadeObserver.observe(el));
-});/* ── BOTTOM NAV : activation d'onglet ── */
-function bnavActivate(id) {
-  document.querySelectorAll('.bnav-item').forEach(el => el.classList.remove('active'));
-  const el = document.getElementById(id);
-  if (el) el.classList.add('active');
-}
- 
-/* ── BOTTOM NAV : suivi scroll automatique ── */
-(function() {
-  const sections = [
-    { id: 'menu',        nav: 'bnav-menu' },
-    { id: 'galerie',     nav: 'bnav-menu' },
-    { id: 'reservation', nav: 'bnav-resa' },
-    { id: 'contact',     nav: 'bnav-contact' },
-  ];
- 
-  window.addEventListener('scroll', () => {
-    const scrollY = window.scrollY + window.innerHeight / 2;
-    let active = 'bnav-home';
-    sections.forEach(({ id, nav }) => {
-      const el = document.getElementById(id);
-      if (el && el.getBoundingClientRect().top + window.scrollY <= scrollY) {
-        active = nav;
-      }
-    });
-    document.querySelectorAll('.bnav-item').forEach(el => el.classList.remove('active'));
-    const activeEl = document.getElementById(active);
-    if (activeEl) activeEl.classList.add('active');
-  }, { passive: true });
-})();
- 
-/* ── MISE À JOUR DES BADGES + MINI-BARRE PANIER ── */
-const _origRenderOrderCart = renderOrderCart;
-renderOrderCart = function() {
-  _origRenderOrderCart();
-  updateMobileBadges();
-};
- 
-function updateMobileBadges() {
-  const items    = Object.entries(cart).filter(([, q]) => q > 0);
-  const totalQty = items.reduce((s, [, q]) => s + q, 0);
-  const total    = items.reduce((s, [id, q]) => s + (PRODUCTS.find(p => p.id == id)?.price || 0) * q, 0);
- 
-  /* Badge bottom nav panier */
-  const bnavBadge = document.getElementById('bnavBadge');
-  if (bnavBadge) {
-    bnavBadge.textContent = totalQty;
-    bnavBadge.classList.toggle('show', totalQty > 0);
-  }
- 
-  /* Mini-barre sticky panier */
-  const stickyBar   = document.getElementById('cartStickyBar');
-  const stickyCount = document.getElementById('cartStickyCount');
-  const stickyTotal = document.getElementById('cartStickyTotal');
- 
-  if (stickyCount) stickyCount.textContent = totalQty;
-  if (stickyTotal) stickyTotal.textContent  = total.toLocaleString('fr-FR') + ' FCFA';
- 
-  if (stickyBar) {
-    if (totalQty > 0 && window.innerWidth <= 860) {
-      stickyBar.classList.add('show');
-      stickyBar.style.display = 'flex';
-    } else {
-      stickyBar.classList.remove('show');
-      setTimeout(() => {
-        if (!stickyBar.classList.contains('show')) stickyBar.style.display = 'none';
-      }, 300);
+  /* Empêcher la soumission du panier si vide au clic mobile */
+  document.getElementById('orderMobileCartBtn')?.addEventListener('click', () => {
+    if (Object.keys(cart).length === 0) {
+      showToast('⚠ Panier vide — ajoutez des articles');
     }
-  }
-}
- 
-/* ── MASQUER LA MINI-BARRE QUAND LE PANIER EST OUVERT ── */
-const _origOpen  = openOrderMobileCart;
-const _origClose = closeOrderMobileCart;
- 
-openOrderMobileCart = function() {
-  _origOpen();
-  const bar = document.getElementById('cartStickyBar');
-  if (bar) { bar.classList.remove('show'); setTimeout(() => bar.style.display = 'none', 300); }
-};
- 
-closeOrderMobileCart = function() {
-  _origClose();
-  updateMobileBadges(); /* réaffiche la barre si le panier a des articles */
-};
- 
-/* ── RECALCUL AU RESIZE ── */
-window.addEventListener('resize', updateMobileBadges, { passive: true });
- 
-/* ── INIT ── */
-document.addEventListener('DOMContentLoaded', () => {
-  const stickyBar = document.getElementById('cartStickyBar');
-  if (stickyBar) stickyBar.style.display = 'none';
-  updateMobileBadges();
+  });
 });
